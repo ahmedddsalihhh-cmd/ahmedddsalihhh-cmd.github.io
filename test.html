@@ -2,7 +2,11 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>اختبار السلامة</title>
+<meta name="description" content="اختبار الصحة والسلامة المهنية HSE: اختر القسم، جاوب، واستلم شهادتك.">
+<meta property="og:title" content="اختبار السلامة">
+<meta property="og:description" content="اختر القسم، جاوب على الأسئلة، واستلم شهادتك.">
+<meta name="theme-color" content="#0b2540"><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -239,7 +243,7 @@ shield:'<path d="M12 2 4 5v6c0 5 3.5 9 8 11 4.5-2 8-6 8-11V5z"/>'
 };
 const icon=k=>'<svg viewBox="0 0 24 24">'+(IC[k]||IC.shield)+'</svg>';
 let CFG={};
-const setHead=()=>{ $('hTitle').textContent=CFG.title||'اختبار السلامة المهنية'; $('hOrg').textContent=CFG.org||'الصحة والسلامة والبيئة HSE'; document.title=CFG.title||'اختبار السلامة'; };
+const setHead=()=>{ $('hTitle').textContent=CFG.title||'اختبار السلامة المهنية'; $('hOrg').textContent=CFG.org||'الصحة والسلامة والبيئة HSE'; document.title='اختبار السلامة'; };
 const fail=(e,retry)=>{main.innerHTML=`<div class="wrap"><div class="card panel"><h2>صار خطأ</h2><p class="mut">${esc(e&&e.message||e)}</p>${retry?'<button class="btn dark" id="rt" type="button">حاول مرة ثانية</button>':''}</div></div>`;if(retry)$('rt').onclick=retry;};
 
 /* ===================== QUIZ ===================== */
@@ -455,7 +459,7 @@ function makeCert(r){
       const dl=()=>{const k=document.createElement('a');k.href=bu;k.download=fn;document.body.appendChild(k);k.click();k.remove()};
       a.disabled=false;o.disabled=false;
       a.onclick=()=>{if(fl&&navigator.canShare&&navigator.canShare({files:[fl]})){navigator.share({files:[fl],title:'شهادة اختبار السلامة'}).catch(er=>{if(!er||er.name!=='AbortError')dl()})}else dl()};
-      const pg='<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>الشهادة</title></head><body style="margin:0;background:#0b2540;color:#fff;font-family:Tahoma,Arial,sans-serif">'
+      const pg='<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>اختبار السلامة</title></head><body style="margin:0;background:#0b2540;color:#fff;font-family:Tahoma,Arial,sans-serif">'
         +'<div style="position:sticky;top:0;display:flex;align-items:center;gap:12px;padding:12px 14px;background:#0b2540;border-bottom:4px solid #ffc400">'
         +'<button id="bk" style="display:inline-flex;align-items:center;gap:6px;background:#ffc400;color:#111;border:0;border-radius:10px;padding:10px 16px;font-size:16px;font-weight:700;font-family:inherit">&#8594; رجوع</button>'
         +'<span style="font-size:14px;opacity:.85">اضغط مطوّلاً على الصورة واختار حفظ الصورة</span></div>'
