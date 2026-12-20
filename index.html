@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>اختبار السلامة HSE</title>
+<meta name="description" content="اختبار الصحة والسلامة المهنية HSE: اختر القسم، جاوب، واستلم شهادتك.">
+<meta property="og:title" content="اختبار السلامة HSE">
+<meta property="og:description" content="اختر القسم، جاوب على الأسئلة، واستلم شهادتك.">
+<meta name="theme-color" content="#0b2540">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#0b2540;color:#fff;font:17px/1.6 Tahoma,Arial,sans-serif;display:flex;flex-direction:column}
+.hz{height:8px;background:repeating-linear-gradient(-45deg,#ffc400 0 14px,#0b2540 14px 28px)}
+main{flex:1;width:min(520px,100%);margin:0 auto;padding:28px 20px}
+.logo{width:56px;height:56px;border-radius:14px;background:#ffc400;display:grid;place-items:center;margin-bottom:16px}
+h1{margin:0 0 6px;font-size:26px}
+p{margin:0 0 16px;color:#c8d3e2}
+.card{background:#fff;color:#14202e;border-radius:18px;padding:20px;margin-top:8px}
+.card b.t{display:block;font-size:19px;margin-bottom:6px}
+ol{margin:8px 0 16px;padding-inline-start:22px}
+li{margin-bottom:6px}
+.dots{display:inline-block;background:#0b2540;color:#fff;border-radius:6px;padding:0 8px;font-weight:700;letter-spacing:1px}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;margin-top:10px;border-radius:12px;border:0;font:inherit;font-weight:700;text-decoration:none;cursor:pointer}
+.y{background:#ffc400;color:#111}.d{background:#0b2540;color:#fff}.l{background:#fff;color:#14202e;border:1.5px solid #d9dee6}
+.mut{font-size:14px;color:#5b6675;margin-top:12px}
+.hide{display:none}
+.sig{text-align:center;font-size:13px;color:rgba(255,255,255,.35);padding:16px}
+</style>
+</head>
+<body>
+<div class="hz"></div>
+<main>
+  <div class="logo"><svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="#0b2540" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 5v6c0 5 3.5 9 8 11 4.5-2 8-6 8-11V5z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg></div>
+  <h1>اختبار السلامة HSE</h1>
+  <p id="sub">جاري فتح الاختبار…</p>
+
+  <div class="card hide" id="iab">
+    <b class="t" id="iabT">افتح الاختبار بالمتصفح</b>
+    <div id="iabWhy" style="font-size:15px;color:#3a4553"></div>
+    <ol id="steps"></ol>
+    <a class="btn y hide" id="open" target="_blank" rel="noopener" href="#">افتح بالمتصفح</a>
+    <button class="btn d" type="button" id="copy">نسخ الرابط</button>
+    <a class="btn l hide" id="here" href="#">أكمل هنا</a>
+    <p class="mut">بعد ما تنسخ الرابط، افتح سفاري أو كروم والصقه بشريط العنوان.</p>
+  </div>
+
+  <a class="btn y hide" id="go" href="#">ابدأ الاختبار</a>
+</main>
+<div class="sig">by Ahmed Salih</div>
+<script>
+(function(){
+  var QUIZ='https://script.google.com/macros/s/AKfycbw27YxCHUVu8ukqhu4MnsVl7rpyW2lCtc7nBx49_7uRZ9_EkidYxW-GcVhZrJfWvLf3/exec';
+  var ua=navigator.userAgent||'';
+  var app=/Instagram/i.test(ua)?'الانستا':/FBAN|FBAV|FB_IAB|FBIOS|Messenger/i.test(ua)?'الفيسبوك':/Snapchat/i.test(ua)?'السناب':/musical_ly|TikTok|BytedanceWebview/i.test(ua)?'التيك توك':/WhatsApp/i.test(ua)?'الواتساب':/\bLine\//i.test(ua)?'لاين':'';
+  var ios=/iPhone|iPad|iPod/i.test(ua), and=/Android/i.test(ua);
+  var $=function(id){return document.getElementById(id)};
+  $('go').href=QUIZ;$('here').href=QUIZ;
+  if(!app){ location.replace(QUIZ); setTimeout(function(){$('sub').textContent='إذا ما انفتح وحده، اضغط الزر:';$('go').classList.remove('hide')},1500); return; }
+  $('sub').textContent='فاتح من '+app+'. حتى يشتغل الاختبار وتكدر تحفظ شهادتك، لازم تفتحه بالمتصفح.';
+  $('iabWhy').textContent=ios?'متصفح '+app+' بالآيفون ما يفتح الاختبار، تطلع الصفحة بيضة.':'متصفح '+app+' ما يخليك تحفظ الشهادة.';
+  $('steps').innerHTML='<li>دوس على النقاط الثلاث <span class="dots">•••</span> فوك</li><li>اختار <b>'+(ios?'Open in external browser':'Open in Chrome')+'</b> أو «فتح في المتصفح»</li>';
+  var o=$('open');
+  if(and){o.href='intent://'+QUIZ.replace(/^https?:\/\//,'')+'#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent(QUIZ)+';end';o.textContent='افتح بكروم';o.classList.remove('hide');$('here').classList.remove('hide');}
+  else if(ios){o.href='x-safari-'+QUIZ;o.textContent='افتح بسفاري';o.classList.remove('hide');}
+  else {$('here').classList.remove('hide');}
+  $('iab').classList.remove('hide');
+  $('copy').onclick=function(){
+    var done=function(){$('copy').textContent='انسخ ✓ الصقه بالمتصفح'};
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(location.href.split('#')[0]).then(done,function(){prompt('انسخ الرابط:',location.href)})}
+    else prompt('انسخ الرابط:',location.href);
+  };
+})();
+</script>
+</body>
+</html>
