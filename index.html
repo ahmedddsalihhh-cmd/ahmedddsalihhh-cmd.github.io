@@ -403,7 +403,7 @@ function result(r){
   S.test=null;$('hHome').classList.remove('hide');$('hFb').classList.remove('hide');scrollTo(0,0);
   const txt=`نتيجة ${CFG.title}\nالاسم: ${r.name}\nالقسم: ${r.cat}\nالدرجة: ${r.score} من 100\nالنتيجة: ${r.pass?'ناجح':'راسب'}\nرقم المحاولة: ${r.id}\nالتاريخ: ${fmt(r.end)}`;
   main.innerHTML=`<div class="wrap res">
-  <div class="card cert ${r.score<70?'fail':r.score<86?'mid':'pass'}">
+  <div class="card cert ${r.score<70?'fail':r.score<90?'mid':'pass'}">
     <div class="head"><div class="ring"><div><b>${r.score}</b><span>من 100</span></div></div><div><h2>${r.pass?'ناجح':'راسب'}</h2><p>${r.pass?'مبروك، اجتزت الاختبار.':'ما وصلت لدرجة النجاح ('+CFG.pass+'). راجع الأخطاء وحاول مرة ثانية.'}</p></div></div>
     <div class="meta"><div><span>الاسم</span><b>${esc(r.name)}</b></div><div><span>القسم</span><b>${esc(r.cat)}</b></div><div><span>الإجابات الصحيحة</span><b>${r.ok} من ${r.n}</b></div><div><span>التاريخ</span><b>${fmt(r.end)}</b></div><div><span>رقم المحاولة</span><b>${esc(r.id)}</b></div></div>
     <div class="acts"><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(txt)}">إرسال النتيجة واتساب</a><button class="btn line" type="button" id="again">اختبار جديد</button></div>
@@ -432,7 +432,7 @@ function makeCert(r){
     x.fillStyle='#ffffff';x.fillRect(0,0,W,H);x.fillStyle=NAVY;x.fillRect(bx,0,BW,H);x.fillStyle=YEL;x.fillRect(ar?bx-10:BW,0,10,H);
     x.save();x.translate(bc-20,H/2);x.rotate(ar?Math.PI/2:-Math.PI/2);x.textAlign='center';x.fillStyle='rgba(255,255,255,.08)';x.font=ar?'800 150px '+F:'800 120px '+SA;x.fillText(ar?'شهادة':'CERTIFICATE',0,40);x.restore();
     x.fillStyle=YEL;x.beginPath();x.arc(bc,150,64,0,7);x.fill();shield(bc,150,3.6,NAVY,4);
-    const tc=r.score<70?'#c62828':r.score<86?'#d99a00':'#1e8e4e';
+    const tc=r.score<70?'#c62828':r.score<90?'#d99a00':'#1e8e4e';
     x.fillStyle=tc;x.beginPath();x.arc(bc,470,100,0,7);x.fill();x.strokeStyle='rgba(255,255,255,.55)';x.lineWidth=4;x.beginPath();x.arc(bc,470,92,0,7);x.stroke();
     x.textAlign='center';x.direction='ltr';x.fillStyle='#ffffff';x.font='700 60px '+SA;x.fillText(String(r.score),bc,486);
     x.direction=ar?'rtl':'ltr';x.font=ar?'700 19px '+F:'600 17px '+SA;x.fillText(ar?'من 100':'SCORE / 100',bc,518);
