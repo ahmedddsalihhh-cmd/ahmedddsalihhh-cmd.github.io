@@ -408,7 +408,8 @@ function result(r){
     <div class="meta"><div><span>الاسم</span><b>${esc(r.name)}</b></div><div><span>القسم</span><b>${esc(r.cat)}</b></div><div><span>الإجابات الصحيحة</span><b>${r.ok} من ${r.n}</b></div><div><span>التاريخ</span><b>${fmt(r.end)}</b></div><div><span>رقم المحاولة</span><b>${esc(r.id)}</b></div></div>
     <div class="acts"><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(txt)}">إرسال النتيجة واتساب</a><button class="btn line" type="button" id="again">اختبار جديد</button></div>
   </div>
-  <div class="card rev certw"><h3>شهادتك</h3><div id="cimg"><div class="spin"></div></div><div class="row" style="margin-top:14px;gap:10px;flex-wrap:wrap"><button class="btn dark" style="flex:1;white-space:nowrap" type="button" id="cdl" disabled>حفظ الشهادة</button><button class="btn line" style="flex:1;white-space:nowrap" type="button" id="copen" disabled>فتح الصورة</button></div><p class="mut sm" style="margin:8px 0 0">إذا ما انحفظت: اضغط «فتح الصورة» وبعدين اضغط مطوّلاً على الصورة واختار حفظ الصورة. وإذا ما صار، صوّر الشاشة 📸 أو افتح الرابط بكروم أو سفاري.</p></div>
+  <div class="card rev certw"><h3>شهادتك بالإنكليزي</h3><div id="cimg"><div class="spin"></div></div><div class="row" style="margin-top:14px;gap:10px;flex-wrap:wrap"><button class="btn dark" style="flex:1;white-space:nowrap" type="button" id="cdl" disabled>حفظ الشهادة</button><button class="btn line" style="flex:1;white-space:nowrap" type="button" id="copen" disabled>فتح الصورة</button></div></div>
+  <div class="card rev certw"><h3>شهادتك بالعربي</h3><div id="cimg2"><div class="spin"></div></div><div class="row" style="margin-top:14px;gap:10px;flex-wrap:wrap"><button class="btn dark" style="flex:1;white-space:nowrap" type="button" id="cdl2" disabled>حفظ الشهادة</button><button class="btn line" style="flex:1;white-space:nowrap" type="button" id="copen2" disabled>فتح الصورة</button></div><p class="mut sm" style="margin:8px 0 0">إذا ما انحفظت: اضغط «فتح الصورة» وبعدين اضغط مطوّلاً على الصورة واختار حفظ الصورة. وإذا ما صار، صوّر الشاشة 📸 أو افتح الرابط بكروم أو سفاري.</p></div>
   ${r.review?`<div class="card rev"><h3>${r.review.length?'الأسئلة اللي غلطت بيها ('+r.review.length+')':'كل أجوبتك صحيحة، عاشت إيدك!'}</h3>${r.review.map(w=>`<div class="wq"><p class="q">${esc(w.q)}</p><p class="you">جوابك: ${w.your===null?'بدون جواب':esc(w.your)}</p><p class="ok">الجواب الصحيح: ${esc(w.correct)}</p><button type="button" class="linkb" data-fbq="${esc(w.q)}">بلّغ عن خطأ بهذا السؤال</button></div>`).join('')}</div>`:''}
   </div>`;
   main.querySelector('.res').insertAdjacentHTML('beforeend','<div class="card rev"><h3>عندك ملاحظة أو اقتراح؟</h3><p class="mut">اقترح قسم جديد، بلّغ عن سؤال غلط، أو اكتب أي شي يخطر ببالك.</p><button class="btn line" type="button" id="rFb">اكتب ملاحظة</button></div>');
@@ -420,40 +421,39 @@ function result(r){
 function makeCert(r){
   const F='"IBM Plex Sans Arabic",Tahoma,Arial,sans-serif';
   const ready=(document.fonts&&document.fonts.load)?Promise.all([document.fonts.load('700 40px "IBM Plex Sans Arabic"'),document.fonts.load('400 20px "IBM Plex Sans Arabic"')]).catch(()=>0):Promise.resolve();
-  ready.then(()=>{
-    const W=900,H=560,s=2,c=document.createElement('canvas');c.width=W*s;c.height=H*s;
-    const x=c.getContext('2d');x.scale(s,s);
-    const rr=(X,Y,w,h,R)=>{x.beginPath();x.moveTo(X+R,Y);x.arcTo(X+w,Y,X+w,Y+h,R);x.arcTo(X+w,Y+h,X,Y+h,R);x.arcTo(X,Y+h,X,Y,R);x.arcTo(X,Y,X+w,Y,R);x.closePath()};
-    const fit=(t,w,wt,max)=>{let z=max;do{x.font=wt+' '+z+'px '+F}while(x.measureText(t).width>w&&--z>14);return z};
-    const P=56,R=W-P;
-    x.save();rr(0,0,W,H,36);x.clip();
-    x.fillStyle='#0b2540';x.fillRect(0,0,W,H);
-    x.fillStyle='#ffc400';x.fillRect(0,H-22,W,22);x.fillStyle='#0b2540';
-    for(let i=-44;i<W+44;i+=40){x.beginPath();x.moveTo(i,H);x.lineTo(i+20,H);x.lineTo(i+42,H-22);x.lineTo(i+22,H-22);x.closePath();x.fill()}
-    x.textBaseline='alphabetic';
-    x.textAlign='right';x.fillStyle='#ffc400';x.font='700 32px '+F;x.fillText('اختبار السلامة',R,84);
-    x.save();x.translate(P,38);x.scale(2.3,2.3);x.strokeStyle='#ffc400';x.lineWidth=1.8;x.lineJoin='round';x.lineCap='round';
-    x.stroke(new Path2D('M12 2 4 5v6c0 5 3.5 9 8 11 4.5-2 8-6 8-11V5z'));x.stroke(new Path2D('m8.5 12 2.5 2.5 4.5-5'));x.restore();
-    x.fillStyle='#ffffff';fit(r.name,W-2*P,'700',60);x.fillText(r.name,R,190);
-    x.font='400 24px '+F;x.fillStyle='#c8d3e2';const l1='رقم الاختبار';x.fillText(l1,R,236);
-    const g1=x.measureText(l1).width+14;x.font='600 24px '+F;x.fillStyle='#ffffff';x.fillText(r.id,R-g1,236);
-    const Y=278,BH=136,SW=230;
-    x.fillStyle='rgba(255,255,255,0.08)';rr(P+SW+20,Y,R-(P+SW+20),BH,22);x.fill();
-    x.fillStyle='#c8d3e2';x.font='400 22px '+F;x.fillText('القسم',R-26,Y+44);
-    x.fillStyle='#ffffff';fit(r.cat,R-(P+SW+20)-52,'700',40);x.fillText(r.cat,R-26,Y+104);
-    const tb=r.score<70?['#d93b3b','#ffffff']:r.score<86?['#ffc400','#0b2540']:['#1e9e57','#ffffff'];
-    x.fillStyle=tb[0];rr(P,Y,SW,BH,22);x.fill();
-    const fg=tb[1];x.textAlign='center';x.fillStyle=fg;x.font='400 22px '+F;x.fillText('النتيجة',P+SW/2,Y+44);
-    const sc=String(r.score);x.font='700 58px '+F;const w1=x.measureText(sc).width;x.font='500 26px '+F;const w2=x.measureText('/100').width;
-    const sx=P+SW/2-(w1+w2)/2;x.textAlign='left';x.fillStyle=fg;x.font='700 58px '+F;x.fillText(sc,sx,Y+110);x.font='500 26px '+F;x.fillText('/100',sx+w1,Y+110);
+  const EN={'السلامة العامة والصناعية':'General & Industrial Safety','الحرائق والطوارئ':'Fire & Emergency','سلامة الطرق':'Road Safety','العمل على المرتفعات':'Working at Height','الأماكن المغلقة':'Confined Spaces','غاز H2S والغازات':'H2S & Toxic Gases','الآبار والإنتاج':'Wells & Production','الحفر':'Excavation','الأعمال المدنية':'Civil Works','الأعمال الميكانيكية':'Mechanical Works','السلامة الكهربائية':'Electrical Safety','الرفع والرافعات':'Lifting & Cranes','الإسعافات الأولية':'First Aid','المواد الكيميائية الخطرة':'Hazardous Chemicals','البيئة والنفايات':'Environment & Waste','الأعمال الساخنة واللحام':'Hot Work & Welding','الصحة المهنية':'Occupational Health','الرافعات الشوكية والمعدات':'Forklifts & Equipment','السلامة الإشعاعية':'Radiation Safety','إدارة السلامة والحوادث':'Safety & Incident Management','تصاريح العمل والعزل':'Permit to Work & Isolation','إدارة المخاطر وتقييمها':'Risk Assessment & Management','سلامة المكاتب والمباني':'Office & Building Safety','معدات الوقاية الشخصية':'Personal Protective Equipment','سلامة المخازن والتخزين':'Warehouse & Storage Safety','السقالات':'Scaffolding','أسئلة المقابلات':'HSE Interview Questions'};
+  const draw=ar=>{
+    const W=1200,H=848,s=1.5,c=document.createElement('canvas');c.width=W*s;c.height=H*s;
+    const x=c.getContext('2d');x.scale(s,s);x.textBaseline='alphabetic';
+    const SA='"Segoe UI",Roboto,Arial,sans-serif',NAVY='#0b2540',YEL='#ffc400',MUT='#5b6675',TF=ar?F:SA;
+    const fitF=(t,w,wt,fam,max)=>{let z=max;do{x.font=wt+' '+z+'px '+fam}while(x.measureText(t).width>w&&--z>14);return z};
+    const shield=(cx,cy,sc,col,lw)=>{x.save();x.translate(cx-12*sc,cy-12*sc);x.scale(sc,sc);x.strokeStyle=col;x.lineWidth=lw/sc;x.lineJoin='round';x.lineCap='round';x.stroke(new Path2D('M12 2 4 5v6c0 5 3.5 9 8 11 4.5-2 8-6 8-11V5z'));x.stroke(new Path2D('m8.5 12 2.5 2.5 4.5-5'));x.restore()};
+    const BW=340,bx=ar?W-BW:0,bc=bx+BW/2;
+    x.fillStyle='#ffffff';x.fillRect(0,0,W,H);x.fillStyle=NAVY;x.fillRect(bx,0,BW,H);x.fillStyle=YEL;x.fillRect(ar?bx-10:BW,0,10,H);
+    x.save();x.translate(bc-20,H/2);x.rotate(ar?Math.PI/2:-Math.PI/2);x.textAlign='center';x.fillStyle='rgba(255,255,255,.08)';x.font=ar?'800 150px '+F:'800 120px '+SA;x.fillText(ar?'شهادة':'CERTIFICATE',0,40);x.restore();
+    x.fillStyle=YEL;x.beginPath();x.arc(bc,150,64,0,7);x.fill();shield(bc,150,3.6,NAVY,4);
+    const tc=r.score<70?'#c62828':r.score<86?'#d99a00':'#1e8e4e';
+    x.fillStyle=tc;x.beginPath();x.arc(bc,470,100,0,7);x.fill();x.strokeStyle='rgba(255,255,255,.55)';x.lineWidth=4;x.beginPath();x.arc(bc,470,92,0,7);x.stroke();
+    x.textAlign='center';x.direction='ltr';x.fillStyle='#ffffff';x.font='700 60px '+SA;x.fillText(String(r.score),bc,486);
+    x.direction=ar?'rtl':'ltr';x.font=ar?'700 19px '+F:'600 17px '+SA;x.fillText(ar?'من 100':'SCORE / 100',bc,518);
+    x.font=ar?'700 22px '+F:'600 18px '+SA;x.fillText(ar?'النتيجة النهائية':'FINAL SCORE',bc,606);
+    x.direction='ltr';x.fillStyle='rgba(255,255,255,.35)';x.font='italic 17px Georgia,serif';x.fillText('by Ahmed Salih',bc,H-40);
+    const S=ar?bx-80:BW+80,E=ar?70:W-70,al=ar?'right':'left',WD=Math.abs(E-S);x.textAlign=al;x.direction=ar?'rtl':'ltr';
+    x.fillStyle='#e0a800';x.font=ar?'700 22px '+F:'700 18px '+SA;x.fillText(ar?'الصحة والسلامة المهنية':'HEALTH · SAFETY · ENVIRONMENT',S,120);
+    x.fillStyle=NAVY;x.font=ar?'800 64px '+F:'800 60px '+SA;x.fillText(ar?'شهادة':'Certificate',S,ar?200:196);x.font=ar?'400 40px '+F:'300 44px '+SA;x.fillText(ar?'إتمام اختبار السلامة':'of Completion',S,254);
+    x.fillStyle=MUT;x.font=ar?'500 24px '+F:'400 22px '+SA;x.fillText(ar?'تُمنح هذه الشهادة إلى':'AWARDED TO',S,330);
+    const nm=String(r.name).trim();x.fillStyle=NAVY;x.direction=/[\u0600-\u06FF]/.test(nm)?'rtl':'ltr';fitF(nm,WD,'700',/[\u0600-\u06FF]/.test(nm)?F:SA,62);x.fillText(nm,S,402);x.direction=ar?'rtl':'ltr';
+    x.fillStyle=MUT;x.font=ar?'500 24px '+F:'400 22px '+SA;x.fillText(ar?'لإتمام اختبار السلامة في قسم':'FOR COMPLETING THE HSE SAFETY TEST IN',S,470);
+    const ct=ar?String(r.cat):(EN[String(r.cat).trim()]||String(r.cat));x.fillStyle=NAVY;fitF(ct,WD,'700',/[\u0600-\u06FF]/.test(ct)?F:SA,ar?40:36);x.fillText(ct,S,518);
+    x.strokeStyle='#e3e7ec';x.lineWidth=1.5;x.beginPath();x.moveTo(S,580);x.lineTo(E,580);x.stroke();
     const d=new Date(r.end||Date.now()),ds=d.getFullYear()+'/'+pad(d.getMonth()+1)+'/'+pad(d.getDate());
-    x.textAlign='right';x.fillStyle='#c8d3e2';x.font='400 24px '+F;const l2='تاريخ الاختبار';x.fillText(l2,R,474);
-    const g2=x.measureText(l2).width+14;x.fillStyle='#ffffff';x.font='600 26px '+F;x.fillText(ds,R-g2,474);
-    x.textAlign='center';x.fillStyle='rgba(255,255,255,0.30)';x.font='500 19px '+F;x.fillText('by Ahmed Salih',W/2,H-36);
-    x.restore();
-    const url=c.toDataURL('image/png'),box=$('cimg'),a=$('cdl'),o=$('copen');if(!box)return;
-    box.innerHTML='<img alt="شهادة اجتياز اختبار السلامة" src="'+url+'">';
-    const fn='شهادة-'+String(r.name).trim().replace(/\s+/g,'-')+'.png';
+    [[0,ar?'تاريخ الاختبار':'DATE',ds],[1,ar?'رقم الشهادة':'CERTIFICATE NO.',String(r.id)]].forEach(([k,l,v])=>{const X=ar?S-k*330:S+k*330;x.textAlign=al;x.direction=ar?'rtl':'ltr';x.fillStyle=MUT;x.font=ar?'600 19px '+F:'600 15px '+SA;x.fillText(l,X,632);x.direction='ltr';x.fillStyle=NAVY;x.font='700 28px '+SA;x.fillText(v,X,672)});
+    return c;
+  };
+  const wire=(c,sfx,tag)=>{
+    const url=c.toDataURL('image/png'),box=$('cimg'+sfx),a=$('cdl'+sfx),o=$('copen'+sfx);if(!box)return;
+    box.innerHTML='<img alt="شهادة اختبار السلامة" src="'+url+'">';
+    const fn='شهادة-'+String(r.name).trim().replace(/\s+/g,'-')+'-'+tag+'.png';
     c.toBlob(b=>{if(!b||!a)return;
       const bu=URL.createObjectURL(b),fl=(typeof File==='function')?new File([b],fn,{type:'image/png'}):null;
       const dl=()=>{const k=document.createElement('a');k.href=bu;k.download=fn;document.body.appendChild(k);k.click();k.remove()};
@@ -469,7 +469,8 @@ function makeCert(r){
       const pu=URL.createObjectURL(new Blob([pg],{type:'text/html'}));
       o.onclick=()=>{const w=window.open(pu,'_blank');if(!w)dl()};
     },'image/png');
-  });
+  };
+  ready.then(()=>{wire(draw(false),'','EN');wire(draw(true),'2','AR')});
 }
 
 /* ===================== ADMIN ===================== */
