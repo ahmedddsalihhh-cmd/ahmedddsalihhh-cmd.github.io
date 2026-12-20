@@ -24,11 +24,16 @@ li{margin-bottom:6px}
 .btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;margin-top:10px;border-radius:12px;border:0;font:inherit;font-weight:700;text-decoration:none;cursor:pointer}
 .y{background:#ffc400;color:#111}.d{background:#0b2540;color:#fff}.l{background:#fff;color:#14202e;border:1.5px solid #d9dee6}
 .mut{font-size:14px;color:#5b6675;margin-top:12px}
+.arrow{position:fixed;top:4px;right:10px;display:flex;flex-direction:column;align-items:flex-end;z-index:9;animation:bob 1s ease-in-out infinite alternate;pointer-events:none}
+.arrow span{background:#ffc400;color:#111;font-weight:700;border-radius:10px;padding:4px 10px;font-size:15px;margin-top:-4px;margin-inline-end:18px}
+@keyframes bob{to{transform:translateY(-6px)}}
+#arrow:not(.hide)~main{padding-top:96px}
 .hide{display:none}
 .sig{text-align:center;font-size:13px;color:rgba(255,255,255,.35);padding:16px}
 </style>
 </head>
 <body>
+<div class="arrow hide" id="arrow"><svg viewBox="0 0 60 60" width="58" height="58" fill="none" stroke="#ffc400" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 54 C14 30 26 16 48 10"/><path d="M34 6 48 10 42 24"/></svg><span>دوس هنا <b>•••</b></span></div>
 <div class="hz"></div>
 <main>
   <div class="logo"><svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="#0b2540" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 5v6c0 5 3.5 9 8 11 4.5-2 8-6 8-11V5z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg></div>
@@ -62,7 +67,7 @@ li{margin-bottom:6px}
   $('steps').innerHTML='<li>دوس على النقاط الثلاث <span class="dots">•••</span> فوك</li><li>اختار <b>'+(ios?'Open in external browser':'Open in Chrome')+'</b> أو «فتح في المتصفح»</li>';
   var o=$('open');
   if(and){o.href='intent://'+QUIZ.replace(/^https?:\/\//,'')+'#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent(QUIZ)+';end';o.textContent='افتح بكروم';o.classList.remove('hide');$('here').classList.remove('hide');}
-  else if(ios){o.href='x-safari-'+QUIZ;o.textContent='افتح بسفاري';o.classList.remove('hide');}
+  else if(ios){$('arrow').classList.remove('hide');$('iabT').textContent='افتح الاختبار بسفاري';}
   else {$('here').classList.remove('hide');}
   $('iab').classList.remove('hide');
   $('copy').onclick=function(){
