@@ -62,7 +62,7 @@ li{margin-bottom:6px}
   var $=function(id){return document.getElementById(id)};
   $('go').href=QUIZ;$('here').href=QUIZ;
   if(!app){ location.replace(QUIZ); setTimeout(function(){$('sub').textContent='إذا ما انفتح وحده، اضغط الزر:';$('go').classList.remove('hide')},1500); return; }
-  $('sub').textContent='فاتح من '+app+'. حتى يشتغل الاختبار وتكدر تحفظ شهادتك، لازم تفتحه بالمتصفح.';
+  $('sub').textContent='فاتح من '+app+'؟ حتى يشتغل الاختبار وتكدر تحفظ شهادتك، لازم تفتحه بالمتصفح.';
   $('iabWhy').textContent=ios?'متصفح '+app+' بالآيفون ما يفتح الاختبار، تطلع الصفحة بيضة.':'متصفح '+app+' ما يخليك تحفظ الشهادة.';
   $('steps').innerHTML='<li>دوس على النقاط الثلاث <span class="dots">•••</span> فوك</li><li>اختار <b>'+(ios?'Open in external browser':'Open in Chrome')+'</b> أو «فتح في المتصفح»</li>';
   var o=$('open');

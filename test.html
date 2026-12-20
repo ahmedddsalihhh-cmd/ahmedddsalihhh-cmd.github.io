@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0b2540;--navy2:#143a63;--y:#ffc400;--bg:#f2f4f7;--card:#fff;--ink:#0f1b2d;--mut:#5d6879;--line:#e1e5eb;--ok:#0f8a4b;--okbg:#e6f5ec;--bad:#cf3a2f;--badbg:#fdecea;--warn:#b86e00;--warnbg:#fff4dc;--r:14px}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic",Tahoma,Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3{line-height:1.2;margin:0;font-weight:700}
+button,input,select{font:inherit;color:inherit}
+.wrap{max-width:1080px;margin:auto;padding:0 18px}
+.hide{display:none!important}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 22px;border-radius:12px;border:0;background:var(--y);color:#111;font-weight:700;cursor:pointer;text-decoration:none}
+.btn:hover{filter:brightness(.96)}
+.btn.dark{background:var(--navy);color:#fff}
+.btn.line{background:#fff;border:1.5px solid var(--line);color:var(--ink)}
+.btn.wa{background:#1fa855;color:#fff}
+.btn:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid #3b82f6;outline-offset:2px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r)}
+.mut{color:var(--mut)}
+.sm{font-size:14px}
+input,select{width:100%;min-height:48px;padding:10px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font-size:16px}
+input:focus,select:focus{border-color:var(--navy2);outline:none;box-shadow:0 0 0 3px rgba(20,58,99,.15)}
+label{display:block;font-weight:600;font-size:15px}
+label input,label select{margin-top:6px;font-weight:400}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* header */
+.top{background:var(--navy);color:#fff}
+.top .wrap{display:flex;align-items:center;gap:12px;min-height:64px}
+.logo{width:38px;height:38px;border-radius:10px;background:var(--y);display:grid;place-items:center;flex:none}
+.logo svg{width:22px;height:22px}
+.brand b{display:block;font-size:16px}
+.brand span{font-size:13px;color:#b9c6d8}
+.top .sp{flex:1}
+.top .tbtn{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:15px;background:rgba(255,255,255,.1);border:0;color:#fff;border-radius:10px;padding:8px 14px;min-height:40px;cursor:pointer}
+.hz{height:6px;background:repeating-linear-gradient(-45deg,var(--y) 0 14px,var(--navy) 14px 28px)}
+
+/* hero */
+.hero{background:var(--navy);color:#fff;padding:34px 0 80px}
+.hero h1{font-size:clamp(28px,5vw,44px)}
+.hero p{color:#c8d3e2;max-width:60ch;margin:12px 0 0;font-size:17px}
+.steps{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.steps div{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.08);padding:8px 14px 8px 16px;border-radius:999px;font-size:15px}
+.steps i{font-style:normal;width:26px;height:26px;border-radius:50%;background:var(--y);color:#111;display:grid;place-items:center;font-weight:700;font-size:14px}
+.facts{display:flex;flex-wrap:wrap;gap:22px;margin-top:22px;color:#c8d3e2;font-size:15px}
+.facts b{color:var(--y);font-size:20px;margin-inline-end:4px}
+
+/* categories */
+.cats{margin-top:-52px;padding-bottom:40px}
+.cats h2{font-size:20px;color:#fff;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.cat{display:flex;gap:14px;align-items:center;text-align:start;padding:16px;cursor:pointer;transition:transform .15s,box-shadow .15s,border-color .15s;width:100%}
+.cat:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(11,37,64,.1);border-color:var(--y)}
+.ico{width:52px;height:52px;border-radius:14px;background:#fff6d6;display:grid;place-items:center;flex:none}
+.ico svg{width:28px;height:28px;stroke:var(--navy);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.cat b{display:block;font-size:17px}
+.cat small{color:var(--mut);font-size:13px;display:block;line-height:1.45}
+.cat .n{margin-top:4px;font-size:13px;color:var(--navy2);font-weight:600}
+
+/* form */
+.panel{max-width:720px;margin:28px auto 48px;padding:26px}
+.chosen{display:flex;align-items:center;gap:14px;padding:14px;border-radius:12px;background:#f7f9fc;border:1px solid var(--line);margin-bottom:20px}
+.chosen b{display:block}
+.chosen button{margin-inline-start:auto;background:none;border:0;color:var(--navy2);font-weight:600;cursor:pointer;min-height:40px}
+.fg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:600px){.fg{grid-template-columns:1fr}.panel{padding:18px}}
+.rules{margin:18px 0;padding:14px 16px;border-radius:12px;background:var(--warnbg);color:#5c3b00;font-size:15px}
+.rules ul{margin:6px 0 0;padding-inline-start:20px}
+.err{color:var(--bad);font-weight:600;min-height:1.5em;margin:8px 0}
+
+/* quiz */
+.qbar{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line)}
+.qbar .wrap{display:flex;align-items:center;gap:14px;min-height:62px}
+.qbar .ct{font-weight:600;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prog{flex:1;height:8px;background:#e8ecf1;border-radius:9px;overflow:hidden;min-width:60px}
+.prog i{display:block;height:100%;background:var(--navy2);width:0;transition:width .3s}
+.timer{font-weight:700;font-variant-numeric:tabular-nums;direction:ltr;background:var(--navy);color:var(--y);padding:6px 12px;border-radius:10px;flex:none}
+.timer.low{background:var(--bad);color:#fff}
+.qwrap{max-width:820px;margin:24px auto 40px}
+.qcard{padding:24px}
+.qmeta{display:flex;justify-content:space-between;color:var(--mut);font-size:14px;gap:10px}
+.qtext{font-size:clamp(19px,3vw,24px);margin:12px 0 20px;font-weight:700;line-height:1.5}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:14px;width:100%;text-align:start;min-height:58px;padding:12px 16px;border:1.5px solid var(--line);border-radius:12px;background:#fff;cursor:pointer;font-size:17px;transition:border-color .12s,background .12s}
+.opt:hover{border-color:#b9c3d0}
+.opt b{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:#eef1f5;font-size:15px}
+.opt.sel{border-color:var(--navy2);background:#eef4fb}
+.opt.sel b{background:var(--navy2);color:#fff}
+.qnav{display:flex;gap:10px;margin-top:22px}
+.qnav .btn{flex:1}
+.nav{padding:14px 16px 12px;margin-bottom:14px}
+.nav .nh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px;font-size:14px}
+.nav .nh b{font-size:15px}
+.nav .nh span{color:var(--ok);font-weight:600}
+.segs{display:grid;gap:3px}
+.seg{height:28px;padding:0;border:0;background:none;cursor:pointer;display:flex;align-items:center}
+.seg i{display:block;width:100%;height:10px;border-radius:4px;background:#e1e5eb;transition:height .15s,background .15s}
+.seg.done i{background:var(--navy)}
+.seg.cur i{background:var(--y);height:18px}
+.seg:hover i{filter:brightness(.9)}
+.navlg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:var(--mut);margin-top:4px}
+.navlg i{display:inline-block;width:14px;height:8px;border-radius:3px;margin-inline-end:6px;vertical-align:middle}
+.certw img{width:100%;height:auto;display:block;border-radius:16px}
+.modal{position:fixed;inset:0;background:rgba(10,20,35,.55);display:grid;place-items:center;padding:18px;z-index:50}
+.modal>.card{width:100%;max-width:440px;padding:24px}
+.modal.wide>.card{max-width:760px;max-height:88vh;overflow:auto}
+.modal p{font-size:17px;margin:0 0 18px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row .btn{flex:1 1 140px}
+
+/* result */
+.res{max-width:820px;margin:28px auto 48px}
+.cert{overflow:hidden}
+.cert .head{padding:28px 24px;color:#fff;display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.cert.pass .head{background:var(--ok)}.cert.fail .head{background:var(--bad)}.cert.mid .head{background:#ffc400;color:#111}.cert.mid .head p{opacity:.85}
+.ring{width:132px;height:132px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;text-align:center;flex:none;border:7px solid rgba(255,255,255,.5)}
+.ring b{font-size:46px;line-height:1;display:block}
+.ring span{font-size:13px;color:var(--mut)}
+.cert h2{font-size:clamp(30px,6vw,42px)}
+.cert .head p{margin:4px 0 0;opacity:.92}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--line)}
+.meta div{background:#fff;padding:14px 18px}
+.meta span{display:block;font-size:13px;color:var(--mut)}
+.meta b{font-size:16px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;padding:18px}
+.acts>*{flex:1 1 170px}
+.rev{margin-top:18px;padding:20px}
+.rev h3{font-size:19px;margin-bottom:12px}
+.wq{border-inline-start:4px solid var(--bad);background:#fafbfc;padding:12px 14px;border-radius:10px;margin-bottom:10px}
+.wq p{margin:0}.wq .q{font-weight:700;margin-bottom:4px}.wq .you{color:var(--bad)}.wq .ok{color:var(--ok);font-weight:600}
+.wq.good{border-color:var(--ok)}
+
+/* admin */
+.login{max-width:420px;margin:60px auto;padding:28px}
+.dash{padding:24px 0 48px}
+.dhead{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:18px}
+.dhead h1{font-size:26px;flex:1}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media(max-width:700px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpi{padding:16px}
+.kpi span{display:block;color:var(--mut);font-size:14px}
+.kpi b{display:block;font-size:30px;line-height:1.2;margin-top:4px}
+.kpi small{font-size:13px;color:var(--mut)}
+.kpi.ok b{color:var(--ok)}.kpi.bad b{color:var(--bad)}.kpi.warn b{color:var(--warn)}
+.two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px;margin-top:14px;align-items:start}
+@media(max-width:820px){.two{grid-template-columns:1fr}}
+.box{padding:18px}
+.box h3{font-size:17px;margin-bottom:14px}
+.bars{display:flex;align-items:flex-end;gap:6px;height:170px;padding-top:10px}
+.bars .b{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end}
+.bars .col{width:100%;max-width:34px;background:#d6dde7;border-radius:6px 6px 0 0;position:relative;display:flex;flex-direction:column-reverse;overflow:hidden}
+.bars .col i{display:block;background:var(--navy2)}
+.bars .b span{font-size:11px;color:var(--mut);white-space:nowrap}
+.bars .b em{font-style:normal;font-size:12px;font-weight:700}
+.legend{display:flex;gap:16px;font-size:13px;color:var(--mut);margin-top:8px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:6px;vertical-align:middle}
+.hbar{display:grid;grid-template-columns:9.5em minmax(0,1fr) 5.5em;gap:10px;align-items:center;margin-bottom:10px;font-size:14px}
+.hbar .t{height:12px;background:#e8ecf1;border-radius:9px;overflow:hidden}
+.hbar .t i{display:block;height:100%;background:var(--ok)}
+.hbar em{font-style:normal;color:var(--mut);text-align:end}
+.filters{display:grid;grid-template-columns:minmax(0,2fr) repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}
+@media(max-width:820px){.filters{grid-template-columns:repeat(2,minmax(0,1fr))}.filters .s{grid-column:1/-1}}
+.tbl{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{padding:11px 10px;border-bottom:1px solid var(--line);text-align:start;white-space:nowrap}
+th{font-size:13px;color:var(--mut);font-weight:600;background:#f7f9fc}
+tbody tr{cursor:pointer}
+tbody tr:hover{background:#f7f9fc}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:13px;font-weight:600}
+.p-ok{background:var(--okbg);color:var(--ok)}.p-bad{background:var(--badbg);color:var(--bad)}.p-run{background:#e7effa;color:var(--navy2)}.p-warn{background:var(--warnbg);color:var(--warn)}
+.empty{padding:30px;text-align:center;color:var(--mut)}
+.more{display:flex;justify-content:center;padding:14px}
+.spin{width:34px;height:34px;border:4px solid #dfe4ea;border-top-color:var(--navy2);border-radius:50%;animation:sp 1s linear infinite;margin:40px auto}
+@keyframes sp{to{transform:rotate(360deg)}}
+.fbm textarea{width:100%;min-height:120px;padding:10px 14px;border:1.5px solid var(--line);border-radius:12px;font:inherit;resize:vertical}.fbm label{display:block;margin-bottom:12px;font-weight:600}.fbm .card{width:min(520px,100%);padding:22px;max-height:92vh;overflow:auto}.fbm h3{margin:0 0 14px}.linkb{background:none;border:0;color:var(--navy2);font-weight:600;cursor:pointer;padding:6px 0;font-size:14px;text-decoration:underline}
+.iab{background:#fff6d6;border-bottom:3px solid var(--y);color:#3a2a00}.iab .wrap{padding-top:14px;padding-bottom:14px}.iab b{display:block;font-size:17px;margin-bottom:4px}.iab p{margin:0 0 10px;font-size:15px}.iab .row{gap:8px;flex-wrap:wrap}.iab .btn{min-height:42px;padding:8px 16px}.iab ol{margin:0 0 10px;padding-inline-start:20px;font-size:15px}.iab .dots{display:inline-block;background:#0b2540;color:#fff;border-radius:6px;padding:0 7px;font-weight:700;letter-spacing:1px}
+@media print{.top,.hz,.acts,.qbar{display:none}body{background:#fff}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#0b2540" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 5v6c0 5 3.5 9 8 11 4.5-2 8-6 8-11V5z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg></div>
+<div class="brand"><b id="hTitle">اختبار السلامة المهنية</b><span id="hOrg">HSE</span></div>
+<div class="sp"></div>
+<button class="tbtn hide" id="hFb" type="button" aria-label="ملاحظة أو اقتراح"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 21l1.9-5.4A8 8 0 1 1 21 12z"/><path d="M8 11h8M8 14.5h5"/></svg><span>ملاحظة</span></button>
+<button class="tbtn hide" id="hHome" type="button" aria-label="رجوع"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg><span>رجوع</span></button>
+</div></header>
+<div class="hz"></div>
+<div class="iab hide" id="iab"></div>
+<main id="main"><div class="spin"></div></main>
+
+<script>
+{
+const MODE='quiz';
+const $=id=>document.getElementById(id);
+const main=$('main');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const API='https://script.google.com/macros/s/AKfycbw27YxCHUVu8ukqhu4MnsVl7rpyW2lCtc7nBx49_7uRZ9_EkidYxW-GcVhZrJfWvLf3/exec';
+const call=(fn,...a)=>fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn,args:a})}).catch(()=>{throw new Error('ما كدرنا نتصل. تأكد من الإنترنت وحاول مرة ثانية.')}).then(r=>r.json()).then(j=>{if(!j||!j.ok)throw new Error((j&&j.error)||'صار خطأ، حاول مرة ثانية.');return j.data});
+const pad=n=>String(n).padStart(2,'0');
+const fmt=t=>{if(!t)return '';const d=new Date(t);return pad(d.getDate())+'/'+pad(d.getMonth()+1)+'/'+d.getFullYear()+' '+pad(d.getHours())+':'+pad(d.getMinutes())};
+const dayKey=t=>{const d=new Date(t);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const L='أبجد';
+const IC={
+helmet:'<path d="M3 18h18"/><path d="M5 18a7 7 0 0 1 14 0"/><path d="M12 5v5M9.5 6v4M14.5 6v4"/>',
+road:'<path d="M8 3 5 21M16 3l3 18"/><path d="M12 4v3M12 10.5v3M12 17v3"/>',
+height:'<path d="M7 3v18M17 3v18M7 7h10M7 12h10M7 17h10"/>',
+confined:'<ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',
+gas:'<path d="M7 18a4 4 0 0 1-.6-8A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9z"/><path d="M10 14h.01M14 14h.01"/>',
+well:'<path d="M12 2 6.5 22M12 2l5.5 20M8.2 15.5h7.6M9.6 9.5h4.8M3 22h18"/>',
+drill:'<path d="M12 2v5"/><path d="M8 7h8l-1.5 7h-5z"/><path d="M10.5 14 12 22l1.5-8"/>',
+civil:'<path d="M3 21h18M5 21V10l7-5 7 5v11"/><path d="M9.5 21v-6h5v6"/>',
+gear:'<circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/>',
+bolt:'<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
+fire:'<path d="M12 22c4 0 7-2.8 7-7 0-4.3-3.2-6.3-4.3-10-2 1.8-3 3.8-3 6-1-.8-1.8-2-2-3.6C7.5 9.3 5 12 5 15c0 4.2 3 7 7 7z"/>',
+crane:'<path d="M5 22V3h13M5 7.5 18 3M15 3v7"/><path d="M13 10h4v3.5h-4zM2.5 22h6"/>',
+aid:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5h8v2M12 10.5v6M9 13.5h6"/>',
+flask:'<path d="M9 3h6M10 3v6l-5.6 9.7A1.5 1.5 0 0 0 5.7 21h12.6a1.5 1.5 0 0 0 1.3-2.3L14 9V3"/><path d="M7.2 15h9.6"/>',
+leaf:'<path d="M5 20c0-9 5.5-15 15-16-.6 9.5-6.5 15-15 16z"/><path d="M5 20l8-8"/>',
+weld:'<path d="M3 21l9-9"/><path d="M12 12l2.5-2.5 2 2L14 14z"/><path d="M17 3v2.5M21 7h-2.5M19.8 4.2l-1.7 1.7M16 8.5l1.2 1.2"/>',
+pulse:'<path d="M3 12h4l2.5-6 5 12 2.5-6H21"/>',
+forklift:'<path d="M3 18V9h6l3 5v4"/><path d="M16 4v14h5"/><path d="M3 13h9"/><circle cx="6" cy="19" r="1.8"/><circle cx="12" cy="19" r="1.8"/>',
+radiation:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="1.6"/><path d="M12 4.5v5M5.5 16l4.3-2.5M18.5 16l-4.3-2.5"/>',
+clipboard:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2.5h6V4M9 10h6M9 14h6M9 18h3"/>',
+permit:'<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8.5 14.5l2.3 2.3 4.7-4.8"/>',
+risk:'<path d="M10.3 3.9 2.4 17.5A2 2 0 0 0 4.1 20.5h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4.5M12 17h.01"/>',
+office:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',
+vest:'<path d="M8 3 4 6v15h6v-8h4v8h6V6l-4-3-4 4z"/><path d="M4 12h6M14 12h6"/>',
+warehouse:'<path d="M3 21V8l9-5 9 5v13"/><path d="M7 21v-8h10v8M7 17h10"/>',
+scaffold:'<path d="M5 3v18M19 3v18M5 8h14M5 14h14M5 20h14M5 8l14 6"/>',
+interview:'<path d="M21 12a8 8 0 0 1-11.6 7.1L4 21l1.9-5.4A8 8 0 1 1 21 12z"/><path d="M9.5 10a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5M12 16.5h.01"/>',
+shield:'<path d="M12 2 4 5v6c0 5 3.5 9 8 11 4.5-2 8-6 8-11V5z"/>'
+};
+const icon=k=>'<svg viewBox="0 0 24 24">'+(IC[k]||IC.shield)+'</svg>';
+let CFG={};
+const setHead=()=>{ $('hTitle').textContent=CFG.title||'اختبار السلامة المهنية'; $('hOrg').textContent=CFG.org||'الصحة والسلامة والبيئة HSE'; document.title=CFG.title||'اختبار السلامة'; };
+const fail=(e,retry)=>{main.innerHTML=`<div class="wrap"><div class="card panel"><h2>صار خطأ</h2><p class="mut">${esc(e&&e.message||e)}</p>${retry?'<button class="btn dark" id="rt" type="button">حاول مرة ثانية</button>':''}</div></div>`;if(retry)$('rt').onclick=retry;};
+
+/* ===================== QUIZ ===================== */
+const KEY='hse_quiz_progress_v1';
+let S={cats:[],cat:null,info:null,test:null,ans:[],cur:0,tick:null};
+const store={get(){try{return JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){return null}},set(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}},del(){try{localStorage.removeItem(KEY)}catch(e){}}};
+
+function feedback(pre){
+  pre=pre||{};const v=S.info||{};
+  const T=['ملاحظة عامة','اقتراح قسم جديد','خطأ بسؤال','مشكلة بالموقع','شي ثاني'];
+  const m=document.createElement('div');m.className='modal fbm';
+  m.innerHTML=`<div class="card"><h3>ملاحظة أو اقتراح</h3>
+  <label>نوعها<select id="fbT">${T.map(t=>`<option${t===pre.type?' selected':''}>${t}</option>`).join('')}</select></label>
+  <label>اكتب ملاحظتك *<textarea id="fbX" maxlength="2000" placeholder="مثلاً: اقترح تضيفون قسم عن...، أو هذا السؤال جوابه غلط...">${esc(pre.text||'')}</textarea></label>
+  <label>اسمك (اختياري)<input id="fbN" value="${esc(v.name)}"></label>
+  <label>رقم الهاتف (اختياري)<input id="fbP" type="tel" inputmode="tel" dir="ltr" style="text-align:right" value="${esc(v.phone)}"></label>
+  <p class="err" id="fbE"></p>
+  <div class="row"><button class="btn dark" type="button" id="fbS">إرسال</button><button class="btn line" type="button" id="fbC">إلغاء</button></div></div>`;
+  document.body.appendChild(m);
+  const close=()=>m.remove();
+  $('fbC').onclick=close;m.onclick=ev=>{if(ev.target===m)close()};
+  $('fbS').onclick=()=>{
+    const d={type:$('fbT').value,text:$('fbX').value.trim(),name:$('fbN').value.trim(),phone:$('fbP').value.trim(),cat:(S.cat&&S.cat.name)||'',ref:pre.ref||''};
+    if(d.text.length<3){$('fbE').textContent='اكتب ملاحظتك أول.';return}
+    $('fbS').disabled=true;$('fbS').textContent='جاري الإرسال…';$('fbE').textContent='';
+    call('sendFeedback',d).then(()=>{m.querySelector('.card').innerHTML='<h3>وصلت ملاحظتك، شكراً إلك!</h3><p class="mut">نقراها ونستفاد منها.</p><div class="row"><button class="btn dark" type="button" id="fbOk">تمام</button></div>';$('fbOk').onclick=close})
+      .catch(er=>{$('fbE').textContent=er.message;$('fbS').disabled=false;$('fbS').textContent='إرسال'});
+  };
+  setTimeout(()=>$('fbX').focus(),50);
+}
+function inApp(url){
+  const ua=window.__UA||navigator.userAgent||'';
+  const app=/Instagram/i.test(ua)?'الانستا':/FBAN|FBAV|FB_IAB|FBIOS|Messenger/i.test(ua)?'الفيسبوك':/WhatsApp/i.test(ua)?'الواتساب':/Snapchat/i.test(ua)?'السناب':/musical_ly|TikTok|BytedanceWebview/i.test(ua)?'التيك توك':/\bLine\//i.test(ua)?'لاين':'';
+  if(!app||!url)return;
+  const ios=/iPhone|iPad|iPod/i.test(ua),and=/Android/i.test(ua);
+  const bare=url.replace(/^https?:\/\//,'');
+  let btn='';
+  if(and)btn='<a class="btn dark" target="_blank" rel="noopener" href="intent://'+bare+'#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent(url)+';end">افتح بكروم</a>';
+  else if(ios)btn='<a class="btn dark" target="_blank" rel="noopener" href="x-safari-'+url+'">افتح بسفاري</a>';
+  const steps=ios?'<ol><li>دوس على النقاط الثلاث <span class="dots">•••</span> فوك</li><li>اختار <b style="display:inline">Open in external browser</b> أو «فتح في المتصفح»</li></ol>'
+                 :'<ol><li>دوس على النقاط الثلاث <span class="dots">•••</span> فوك</li><li>اختار <b style="display:inline">Open in Chrome</b> أو «فتح في المتصفح»</li></ol>';
+  const el=$('iab');
+  el.innerHTML='<div class="wrap"><b>فاتح من '+app+'؟ افتح الرابط بالمتصفح</b><p>متصفح '+app+' ما يخليك تحفظ الشهادة. افتح الاختبار بـ'+(ios?'سفاري':and?'كروم':'المتصفح')+' قبل ما تبدي:</p>'+steps
+    +'<div class="row">'+btn+'<button class="btn line" type="button" id="iabCp">نسخ الرابط</button><button class="btn line" type="button" id="iabX">أكمل هنا</button></div></div>';
+  el.classList.remove('hide');
+  $('iabX').onclick=()=>el.classList.add('hide');
+  $('iabCp').onclick=()=>{const ok=()=>{$('iabCp').textContent='انسخ ✓ الصقه بالمتصفح'};
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(url).then(ok,()=>prompt('انسخ الرابط:',url));else prompt('انسخ الرابط:',url)};
+}
+function quizBoot(){
+  call('getInit').then(d=>{CFG=d.cfg;S.cats=d.cats;setHead();
+    const p=store.get();
+    if(p&&p.test&&p.test.deadline>Date.now()-60000){S.cat=p.cat;S.info=p.info;S.test=p.test;S.ans=p.ans;S.cur=p.cur||0;resumeAsk();}
+    else{store.del();home();}
+  }).catch(e=>fail(e,quizBoot));
+  $('hHome').onclick=home;
+  $('hFb').onclick=()=>feedback();$('hFb').classList.remove('hide');
+}
+function resumeAsk(){
+  home();
+  const m=document.createElement('div');m.className='modal';
+  m.innerHTML=`<div class="card"><p>عندك اختبار <b>${esc(S.cat.name)}</b> ما مكمّل باسم ${esc(S.info.name)}. تريد تكمّله؟</p><div class="row"><button class="btn" type="button" id="rY">أكمل الاختبار</button><button class="btn line" type="button" id="rN">لا، ابدأ من جديد</button></div></div>`;
+  document.body.appendChild(m);
+  $('rY').onclick=()=>{m.remove();quiz()};
+  $('rN').onclick=()=>{m.remove();store.del();S.test=null;home()};
+}
+function home(){
+  clearInterval(S.tick);S.test=null;$('hHome').classList.add('hide');$('hFb').classList.remove('hide');scrollTo(0,0);
+  const n=S.cats.reduce((a,c)=>a+c.count,0);
+  main.innerHTML=`
+  <section class="hero"><div class="wrap">
+    <h1>${esc(CFG.title)}</h1>
+    <p>اختر القسم اللي تريد تختبر بيه، سجّل بياناتك، وجاوب على الأسئلة. النتيجة تطلعلك مباشرة بعد التسليم.</p>
+    <div class="steps"><div><i>1</i>اختر القسم</div><div><i>2</i>سجّل بياناتك</div><div><i>3</i>جاوب واستلم النتيجة</div></div>
+    <div class="facts"><span><b>${CFG.n}</b>سؤال بكل اختبار</span><span><b>${CFG.minutes}</b>دقيقة</span><span><b>${CFG.pass}</b>درجة النجاح من 100</span><span><b>${S.cats.length}</b>قسم · ${n} سؤال</span></div>
+  </div></section>
+  <section class="wrap cats"><h2>اختر قسم الاختبار</h2>
+  <div class="grid">${S.cats.map((c,i)=>`<button type="button" class="card cat" data-i="${i}"><div class="ico">${icon(c.icon)}</div><div><b>${esc(c.name)}</b>${c.desc?`<small>${esc(c.desc)}</small>`:''}<div class="n">${Math.min(c.count,CFG.n)} سؤال · ${CFG.minutes} دقيقة</div></div></button>`).join('')||'<div class="card empty">ماكو أقسام مفعّلة حالياً.</div>'}</div>
+  </section>`;
+  main.querySelector('.grid').onclick=e=>{const b=e.target.closest('.cat');if(b){S.cat=S.cats[+b.dataset.i];form();}};
+}
+function form(){
+  $('hHome').classList.remove('hide');$('hFb').classList.remove('hide');scrollTo(0,0);
+  const c=S.cat,v=S.info||{};
+  main.innerHTML=`<div class="wrap"><div class="card panel">
+  <div class="chosen"><div class="ico">${icon(c.icon)}</div><div><span class="mut sm">القسم المختار</span><b>${esc(c.name)}</b></div><button type="button" id="chg">تغيير</button></div>
+  <h2 style="font-size:22px;margin-bottom:16px">بيانات المشارك</h2>
+  <form id="f" novalidate><div class="fg">
+  <label>الاسم الثلاثي *<input id="fName" autocomplete="name" value="${esc(v.name)}"></label>
+  <label>رقم الهاتف<input id="fPh" type="tel" inputmode="tel" dir="ltr" style="text-align:right" value="${esc(v.phone)}"></label>
+  <label>الشركة<input id="fCo" autocomplete="organization" value="${esc(v.company)}"></label>
+  <label style="grid-column:1/-1">العنوان الوظيفي<input id="fJob" value="${esc(v.job)}"></label>
+  </div>
+  <div class="rules"><b>قبل ما تبدي:</b><ul><li>${CFG.n} سؤال، كل سؤال إله جواب صحيح واحد.</li><li>عندك ${CFG.minutes} دقيقة، وإذا خلص الوقت يتسلّم الاختبار تلقائياً.</li><li>تنجح إذا جبت ${CFG.pass} أو أكثر من 100.</li></ul></div>
+  <p class="err" id="fErr"></p>
+  <button class="btn dark" style="width:100%" type="submit" id="go">ابدأ الاختبار</button>
+  </form></div></div>`;
+  $('chg').onclick=home;
+  $('f').onsubmit=e=>{e.preventDefault();
+    const info={name:$('fName').value.trim(),eid:'',phone:$('fPh').value.trim(),company:$('fCo').value.trim(),job:$('fJob').value.trim()};
+    if(info.name.split(/\s+/).length<2){$('fErr').textContent='اكتب اسمك الكامل.';return}
+    S.info=info;$('go').disabled=true;$('go').textContent='جاري تجهيز الأسئلة…';$('fErr').textContent='';
+    call('startTest',info,S.cat.name).then(t=>{S.test=t;S.ans=Array(t.questions.length).fill(null);S.cur=0;save();quiz()})
+      .catch(er=>{$('fErr').textContent=er.message;$('go').disabled=false;$('go').textContent='ابدأ الاختبار'});
+  };
+}
+const save=()=>store.set({cat:S.cat,info:S.info,test:S.test,ans:S.ans,cur:S.cur});
+function quiz(){
+  $('hHome').classList.add('hide');$('hFb').classList.add('hide');scrollTo(0,0);
+  main.innerHTML=`<div class="qbar"><div class="wrap"><span class="ct">${esc(S.cat.name)}</span><div class="prog"><i id="qP"></i></div><span class="mut sm" id="qA"></span><span class="timer" id="qT">--:--</span></div></div>
+  <div class="wrap qwrap">
+  <div class="card nav"><div class="nh"><b>تقدّمك</b><span id="qC"></span></div><div class="segs" id="qD"></div><div class="navlg"><span><i style="background:var(--navy)"></i>مجاوب</span><span><i style="background:var(--y)"></i>السؤال الحالي</span><span><i style="background:#e1e5eb"></i>بدون جواب</span></div></div>
+  <div class="card qcard"><div class="qmeta"><span id="qN"></span><span id="qL"></span></div><h2 class="qtext" id="qQ"></h2><div class="opts" id="qO"></div>
+  <div class="qnav"><button class="btn line" id="bP" type="button">السابق</button><button class="btn dark" id="bN" type="button">التالي</button></div></div>
+  <div class="row" style="margin-top:14px"><button class="btn" id="bF" type="button">تسليم الاختبار</button></div>
+  </div>`;
+  $('qO').onclick=e=>{const b=e.target.closest('.opt');if(!b)return;S.ans[S.cur]=+b.dataset.k;save();rq()};
+  $('qD').onclick=e=>{const b=e.target.closest('.seg');if(!b)return;S.cur=+b.dataset.i;save();rq()};
+  $('bP').onclick=()=>{if(S.cur>0){S.cur--;save();rq()}};
+  $('bN').onclick=()=>{if(S.cur<S.test.questions.length-1){S.cur++;save();rq();scrollTo(0,0)}else askSubmit()};
+  $('bF').onclick=askSubmit;
+  rq();clearInterval(S.tick);S.tick=setInterval(timer,1000);timer();
+}
+function timer(){
+  const left=Math.max(0,S.test.deadline-Date.now());
+  const el=$('qT');if(!el)return;
+  el.textContent=pad(Math.floor(left/60000))+':'+pad(Math.floor(left/1000)%60);
+  el.classList.toggle('low',left<120000);
+  if(!left){clearInterval(S.tick);submit(true)}
+}
+function rq(){
+  const qs=S.test.questions,q=qs[S.cur],n=qs.length,done=S.ans.filter(a=>a!==null).length;
+  $('qN').textContent='سؤال '+(S.cur+1)+' من '+n;
+  $('qL').textContent=S.ans[S.cur]===null?'بدون جواب':'تم الجواب';
+  $('qQ').textContent=q.q;
+  $('qO').innerHTML=q.o.map((o,k)=>`<button type="button" class="opt${S.ans[S.cur]===k?' sel':''}" data-k="${k}"><b>${L[k]||k+1}</b><span>${esc(o)}</span></button>`).join('');
+  $('qP').style.width=(done/n*100)+'%';$('qA').textContent=done+'/'+n;
+  $('bP').disabled=S.cur===0;$('bN').textContent=S.cur===n-1?'تسليم':'التالي';
+  const rows=Math.ceil(n/30),cols=Math.ceil(n/rows);$('qD').style.gridTemplateColumns='repeat('+cols+',minmax(0,1fr))';
+  $('qD').innerHTML=qs.map((_,i)=>`<button type="button" class="seg${S.ans[i]!==null?' done':''}${i===S.cur?' cur':''}" data-i="${i}" aria-label="سؤال ${i+1}${S.ans[i]!==null?' (مجاوب)':''}"><i></i></button>`).join('');
+  $('qC').textContent=done+' مجاوبة · '+(n-done)+' باقية';
+}
+function askSubmit(){
+  const miss=S.ans.filter(a=>a===null).length;
+  const m=document.createElement('div');m.className='modal';
+  m.innerHTML=`<div class="card"><p>${miss?`باقي <b>${miss}</b> سؤال بدون جواب وتنحسب غلط. متأكد تريد تسلّم؟`:'جاوبت على كل الأسئلة. تريد تسلّم الاختبار؟'}</p><div class="row"><button class="btn dark" id="mY" type="button">نعم، سلّم</button><button class="btn line" id="mN" type="button">رجوع</button></div></div>`;
+  document.body.appendChild(m);$('mY').focus();
+  $('mY').onclick=()=>{m.remove();submit(false)};$('mN').onclick=()=>m.remove();
+}
+function submit(auto){
+  clearInterval(S.tick);
+  main.innerHTML=`<div class="wrap"><div class="card panel" style="text-align:center"><div class="spin"></div><p>${auto?'خلص الوقت، ':''}جاري تصحيح الاختبار…</p></div></div>`;
+  const go=()=>call('submitTest',S.test.id,S.ans).then(r=>{store.del();result(r)}).catch(e=>fail(e,go));
+  go();
+}
+function result(r){
+  S.test=null;$('hHome').classList.remove('hide');$('hFb').classList.remove('hide');scrollTo(0,0);
+  const txt=`نتيجة ${CFG.title}\nالاسم: ${r.name}\nالقسم: ${r.cat}\nالدرجة: ${r.score} من 100\nالنتيجة: ${r.pass?'ناجح':'راسب'}\nرقم المحاولة: ${r.id}\nالتاريخ: ${fmt(r.end)}`;
+  main.innerHTML=`<div class="wrap res">
+  <div class="card cert ${r.score<70?'fail':r.score<86?'mid':'pass'}">
+    <div class="head"><div class="ring"><div><b>${r.score}</b><span>من 100</span></div></div><div><h2>${r.pass?'ناجح':'راسب'}</h2><p>${r.pass?'مبروك، اجتزت الاختبار.':'ما وصلت لدرجة النجاح ('+CFG.pass+'). راجع الأخطاء وحاول مرة ثانية.'}</p></div></div>
+    <div class="meta"><div><span>الاسم</span><b>${esc(r.name)}</b></div><div><span>القسم</span><b>${esc(r.cat)}</b></div><div><span>الإجابات الصحيحة</span><b>${r.ok} من ${r.n}</b></div><div><span>التاريخ</span><b>${fmt(r.end)}</b></div><div><span>رقم المحاولة</span><b>${esc(r.id)}</b></div></div>
+    <div class="acts"><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(txt)}">إرسال النتيجة واتساب</a><button class="btn line" type="button" id="again">اختبار جديد</button></div>
+  </div>
+  <div class="card rev certw"><h3>شهادتك</h3><div id="cimg"><div class="spin"></div></div><div class="row" style="margin-top:14px;gap:10px;flex-wrap:wrap"><button class="btn dark" style="flex:1;white-space:nowrap" type="button" id="cdl" disabled>حفظ الشهادة</button><button class="btn line" style="flex:1;white-space:nowrap" type="button" id="copen" disabled>فتح الصورة</button></div><p class="mut sm" style="margin:8px 0 0">إذا ما انحفظت: اضغط «فتح الصورة» وبعدين اضغط مطوّلاً على الصورة واختار حفظ الصورة. وإذا ما صار، صوّر الشاشة 📸 أو افتح الرابط بكروم أو سفاري.</p></div>
+  ${r.review?`<div class="card rev"><h3>${r.review.length?'الأسئلة اللي غلطت بيها ('+r.review.length+')':'كل أجوبتك صحيحة، عاشت إيدك!'}</h3>${r.review.map(w=>`<div class="wq"><p class="q">${esc(w.q)}</p><p class="you">جوابك: ${w.your===null?'بدون جواب':esc(w.your)}</p><p class="ok">الجواب الصحيح: ${esc(w.correct)}</p><button type="button" class="linkb" data-fbq="${esc(w.q)}">بلّغ عن خطأ بهذا السؤال</button></div>`).join('')}</div>`:''}
+  </div>`;
+  main.querySelector('.res').insertAdjacentHTML('beforeend','<div class="card rev"><h3>عندك ملاحظة أو اقتراح؟</h3><p class="mut">اقترح قسم جديد، بلّغ عن سؤال غلط، أو اكتب أي شي يخطر ببالك.</p><button class="btn line" type="button" id="rFb">اكتب ملاحظة</button></div>');
+  $('rFb').onclick=()=>feedback({ref:r.id});
+  main.onclick=ev=>{const b=ev.target.closest('[data-fbq]');if(b)feedback({type:'خطأ بسؤال',text:'السؤال: '+b.dataset.fbq+'\nالملاحظة: ',ref:r.id})};
+  $('again').onclick=home;
+  makeCert(r);
+}
+function makeCert(r){
+  const F='"IBM Plex Sans Arabic",Tahoma,Arial,sans-serif';
+  const ready=(document.fonts&&document.fonts.load)?Promise.all([document.fonts.load('700 40px "IBM Plex Sans Arabic"'),document.fonts.load('400 20px "IBM Plex Sans Arabic"')]).catch(()=>0):Promise.resolve();
+  ready.then(()=>{
+    const W=900,H=560,s=2,c=document.createElement('canvas');c.width=W*s;c.height=H*s;
+    const x=c.getContext('2d');x.scale(s,s);
+    const rr=(X,Y,w,h,R)=>{x.beginPath();x.moveTo(X+R,Y);x.arcTo(X+w,Y,X+w,Y+h,R);x.arcTo(X+w,Y+h,X,Y+h,R);x.arcTo(X,Y+h,X,Y,R);x.arcTo(X,Y,X+w,Y,R);x.closePath()};
+    const fit=(t,w,wt,max)=>{let z=max;do{x.font=wt+' '+z+'px '+F}while(x.measureText(t).width>w&&--z>14);return z};
+    const P=56,R=W-P;
+    x.save();rr(0,0,W,H,36);x.clip();
+    x.fillStyle='#0b2540';x.fillRect(0,0,W,H);
+    x.fillStyle='#ffc400';x.fillRect(0,H-22,W,22);x.fillStyle='#0b2540';
+    for(let i=-44;i<W+44;i+=40){x.beginPath();x.moveTo(i,H);x.lineTo(i+20,H);x.lineTo(i+42,H-22);x.lineTo(i+22,H-22);x.closePath();x.fill()}
+    x.textBaseline='alphabetic';
+    x.textAlign='right';x.fillStyle='#ffc400';x.font='700 32px '+F;x.fillText('اختبار السلامة',R,84);
+    x.save();x.translate(P,38);x.scale(2.3,2.3);x.strokeStyle='#ffc400';x.lineWidth=1.8;x.lineJoin='round';x.lineCap='round';
+    x.stroke(new Path2D('M12 2 4 5v6c0 5 3.5 9 8 11 4.5-2 8-6 8-11V5z'));x.stroke(new Path2D('m8.5 12 2.5 2.5 4.5-5'));x.restore();
+    x.fillStyle='#ffffff';fit(r.name,W-2*P,'700',60);x.fillText(r.name,R,190);
+    x.font='400 24px '+F;x.fillStyle='#c8d3e2';const l1='رقم الاختبار';x.fillText(l1,R,236);
+    const g1=x.measureText(l1).width+14;x.font='600 24px '+F;x.fillStyle='#ffffff';x.fillText(r.id,R-g1,236);
+    const Y=278,BH=136,SW=230;
+    x.fillStyle='rgba(255,255,255,0.08)';rr(P+SW+20,Y,R-(P+SW+20),BH,22);x.fill();
+    x.fillStyle='#c8d3e2';x.font='400 22px '+F;x.fillText('القسم',R-26,Y+44);
+    x.fillStyle='#ffffff';fit(r.cat,R-(P+SW+20)-52,'700',40);x.fillText(r.cat,R-26,Y+104);
+    const tb=r.score<70?['#d93b3b','#ffffff']:r.score<86?['#ffc400','#0b2540']:['#1e9e57','#ffffff'];
+    x.fillStyle=tb[0];rr(P,Y,SW,BH,22);x.fill();
+    const fg=tb[1];x.textAlign='center';x.fillStyle=fg;x.font='400 22px '+F;x.fillText('النتيجة',P+SW/2,Y+44);
+    const sc=String(r.score);x.font='700 58px '+F;const w1=x.measureText(sc).width;x.font='500 26px '+F;const w2=x.measureText('/100').width;
+    const sx=P+SW/2-(w1+w2)/2;x.textAlign='left';x.fillStyle=fg;x.font='700 58px '+F;x.fillText(sc,sx,Y+110);x.font='500 26px '+F;x.fillText('/100',sx+w1,Y+110);
+    const d=new Date(r.end||Date.now()),ds=d.getFullYear()+'/'+pad(d.getMonth()+1)+'/'+pad(d.getDate());
+    x.textAlign='right';x.fillStyle='#c8d3e2';x.font='400 24px '+F;const l2='تاريخ الاختبار';x.fillText(l2,R,474);
+    const g2=x.measureText(l2).width+14;x.fillStyle='#ffffff';x.font='600 26px '+F;x.fillText(ds,R-g2,474);
+    x.textAlign='center';x.fillStyle='rgba(255,255,255,0.30)';x.font='500 19px '+F;x.fillText('by Ahmed Salih',W/2,H-36);
+    x.restore();
+    const url=c.toDataURL('image/png'),box=$('cimg'),a=$('cdl'),o=$('copen');if(!box)return;
+    box.innerHTML='<img alt="شهادة اجتياز اختبار السلامة" src="'+url+'">';
+    const fn='شهادة-'+String(r.name).trim().replace(/\s+/g,'-')+'.png';
+    c.toBlob(b=>{if(!b||!a)return;
+      const bu=URL.createObjectURL(b),fl=(typeof File==='function')?new File([b],fn,{type:'image/png'}):null;
+      const dl=()=>{const k=document.createElement('a');k.href=bu;k.download=fn;document.body.appendChild(k);k.click();k.remove()};
+      a.disabled=false;o.disabled=false;
+      a.onclick=()=>{if(fl&&navigator.canShare&&navigator.canShare({files:[fl]})){navigator.share({files:[fl],title:'شهادة اختبار السلامة'}).catch(er=>{if(!er||er.name!=='AbortError')dl()})}else dl()};
+      const pg='<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>الشهادة</title></head><body style="margin:0;background:#0b2540;color:#fff;font-family:Tahoma,Arial,sans-serif">'
+        +'<div style="position:sticky;top:0;display:flex;align-items:center;gap:12px;padding:12px 14px;background:#0b2540;border-bottom:4px solid #ffc400">'
+        +'<button id="bk" style="display:inline-flex;align-items:center;gap:6px;background:#ffc400;color:#111;border:0;border-radius:10px;padding:10px 16px;font-size:16px;font-weight:700;font-family:inherit">&#8594; رجوع</button>'
+        +'<span style="font-size:14px;opacity:.85">اضغط مطوّلاً على الصورة واختار حفظ الصورة</span></div>'
+        +'<img src="'+url+'" alt="الشهادة" style="display:block;width:100%;max-width:900px;margin:14px auto;border-radius:14px">'
+        +'<p id="msg" style="display:none;text-align:center;padding:0 16px">سكّر هذي الصفحة وارجع للاختبار.</p>'
+        +'<scr'+'ipt>document.getElementById("bk").onclick=function(){try{window.close()}catch(e){}setTimeout(function(){if(history.length>1)history.back();else document.getElementById("msg").style.display="block"},300)};</scr'+'ipt></body></html>';
+      const pu=URL.createObjectURL(new Blob([pg],{type:'text/html'}));
+      o.onclick=()=>{const w=window.open(pu,'_blank');if(!w)dl()};
+    },'image/png');
+  });
+}
+
+/* ===================== ADMIN ===================== */
+let A={pw:'',data:null,f:{q:'',cat:'',st:'',res:'',d:''},shown:60,timer:null};
+function adminBoot(){
+  call('getInit').then(d=>{CFG=d.cfg;setHead();$('hTitle').textContent='لوحة التحكم';login()}).catch(e=>fail(e,adminBoot));
+}
+function login(msg){
+  main.innerHTML=`<div class="wrap"><form class="card login" id="lf"><h2 style="margin-bottom:6px">لوحة التحكم</h2><p class="mut" style="margin-top:0">${esc(CFG.title)}</p><label>كلمة السر<input id="pw" type="password" autocomplete="current-password"></label><p class="err" id="le">${esc(msg||'')}</p><button class="btn dark" style="width:100%" id="lb">دخول</button></form></div>`;
+  $('pw').focus();
+  $('lf').onsubmit=e=>{e.preventDefault();A.pw=$('pw').value;$('lb').disabled=true;$('lb').textContent='جاري الدخول…';load(true)};
+}
+function load(first){
+  return call('adminData',A.pw).then(d=>{A.data=d;if(first)dash();else draw()}).catch(e=>{if(first)login(e.message);});
+}
+function statusOf(r){return r.status}
+const ST={done:['مكتمل','p-ok'],run:['يختبر الآن','p-run'],left:['لم يكمل','p-warn']};
+function dash(){
+  $('hHome').classList.add('hide');
+  const d=A.data;
+  main.innerHTML=`<div class="wrap dash">
+  <div class="dhead"><h1>لوحة التحكم</h1><span class="mut sm" id="upd"></span><button class="btn line" type="button" id="rf">تحديث</button><a class="btn line" target="_blank" rel="noopener" href="${esc(d.sheetUrl)}">فتح الشيت</a><button class="btn" type="button" id="csv">تنزيل Excel (CSV)</button></div>
+  <div class="kpis" id="kp"></div>
+  <div class="two"><div class="card box"><h3>المشاركين آخر 14 يوم</h3><div class="bars" id="ch"></div><div class="legend"><span><i style="background:var(--navy2)"></i>ناجح</span><span><i style="background:#d6dde7"></i>المجموع</span></div></div>
+  <div class="card box"><h3>نسبة النجاح حسب القسم</h3><div id="cs"></div></div></div>
+  <div class="card box" style="margin-top:14px"><h3>المشاركين</h3>
+  <div class="filters"><input class="s" id="fq" placeholder="بحث بالاسم أو الرقم أو الشركة أو الهاتف"><select id="fc"><option value="">كل الأقسام</option>${d.cats.map(c=>`<option>${esc(c.name)}</option>`).join('')}</select><select id="fs"><option value="">كل الحالات</option><option value="done">مكتمل</option><option value="run">يختبر الآن</option><option value="left">لم يكمل</option></select><select id="fr"><option value="">ناجح وراسب</option><option value="1">ناجح</option><option value="0">راسب</option></select><select id="fd"><option value="">كل الفترات</option><option value="1">اليوم</option><option value="7">آخر 7 أيام</option><option value="30">آخر 30 يوم</option></select></div>
+  <div class="tbl"><table><thead><tr><th>التاريخ</th><th>الاسم</th><th>الرقم الوظيفي</th><th>الشركة</th><th>القسم</th><th>الحالة</th><th>الدرجة</th><th>النتيجة</th></tr></thead><tbody id="tb"></tbody></table></div>
+  <div id="tm"></div></div>
+  </div>`;
+  const F=A.f;
+  [['fq','q'],['fc','cat'],['fs','st'],['fr','res'],['fd','d']].forEach(([id,k])=>{const el=$(id);el.value=F[k];el.oninput=()=>{F[k]=el.value;A.shown=60;table()}});
+  $('rf').onclick=()=>{$('rf').disabled=true;load().finally(()=>$('rf').disabled=false)};
+  $('csv').onclick=csv;
+  $('tb').onclick=e=>{const tr=e.target.closest('tr[data-id]');if(tr)detail(tr.dataset.id)};
+  clearInterval(A.timer);A.timer=setInterval(()=>{if(!document.hidden)load()},60000);
+  draw();
+}
+function draw(){
+  const rows=A.data.rows,now=Date.now();
+  $('upd').textContent='آخر تحديث '+fmt(now).slice(11);
+  const done=rows.filter(r=>r.status==='done'),pass=done.filter(r=>r.pass),run=rows.filter(r=>r.status==='run'),left=rows.filter(r=>r.status==='left');
+  const today=dayKey(now),td=rows.filter(r=>dayKey(r.start)===today);
+  const avg=done.length?Math.round(done.reduce((a,r)=>a+r.score,0)/done.length):0;
+  const ppl=new Set(rows.map(r=>r.eid)).size;
+  $('kp').innerHTML=[['المسجلين',rows.length,ppl+' شخص',''],['أكملوا',done.length,'',''],['ناجح',pass.length,done.length?Math.round(pass.length/done.length*100)+'% نسبة النجاح':'','ok'],['راسب',done.length-pass.length,'','bad'],['يختبرون الآن',run.length,'','warn'],['لم يكملوا',left.length,'',''],['معدل الدرجات',avg,'من 100',''],['اليوم',td.length,'مشارك','']].map(([a,b,c,k])=>`<div class="card kpi ${k}"><span>${a}</span><b>${b}</b>${c?`<small>${esc(c)}</small>`:''}</div>`).join('');
+  const days=[];for(let i=13;i>=0;i--){const d=new Date(now-i*864e5);days.push(dayKey(d))}
+  const by={};rows.forEach(r=>{const k=dayKey(r.start);(by[k]=by[k]||{t:0,p:0}).t++;if(r.pass)by[k].p++});
+  const mx=Math.max(1,...days.map(k=>(by[k]||{}).t||0));
+  $('ch').innerHTML=days.map(k=>{const v=by[k]||{t:0,p:0};return`<div class="b"><em>${v.t||''}</em><div class="col" style="height:${v.t/mx*100}%"><i style="height:${v.t?v.p/v.t*100:0}%"></i></div><span>${k.slice(8)}/${k.slice(5,7)}</span></div>`}).join('');
+  const cs=A.data.cats.map(c=>{const d2=done.filter(r=>r.cat===c.name),p=d2.filter(r=>r.pass).length;return{n:c.name,t:d2.length,p,r:d2.length?Math.round(p/d2.length*100):0}}).sort((a,b)=>b.t-a.t);
+  $('cs').innerHTML=cs.map(c=>`<div class="hbar"><span>${esc(c.n)}</span><div class="t"><i style="width:${c.r}%"></i></div><em>${c.t?c.r+'% · '+c.t:'—'}</em></div>`).join('');
+  table();
+}
+function filtered(){
+  const F=A.f,q=F.q.trim().toLowerCase(),now=Date.now();
+  return A.data.rows.filter(r=>(!q||[r.name,r.eid,r.company,r.phone,r.id].join(' ').toLowerCase().includes(q))&&(!F.cat||r.cat===F.cat)&&(!F.st||r.status===F.st)&&(F.res===''||(r.status==='done'&&String(+r.pass)===F.res))&&(!F.d||(F.d==='1'?dayKey(r.start)===dayKey(now):r.start>=now-F.d*864e5)));
+}
+function table(){
+  const list=filtered(),sl=list.slice(0,A.shown);
+  $('tb').innerHTML=sl.map(r=>{const s=ST[r.status];return`<tr data-id="${esc(r.id)}"><td>${fmt(r.start)}</td><td><b>${esc(r.name)}</b></td><td>${esc(r.eid)}</td><td>${esc(r.company)}</td><td>${esc(r.cat)}</td><td><span class="pill ${s[1]}">${s[0]}</span></td><td>${r.status==='done'?r.score:'—'}</td><td>${r.status==='done'?`<span class="pill ${r.pass?'p-ok':'p-bad'}">${r.pass?'ناجح':'راسب'}</span>`:'—'}</td></tr>`}).join('');
+  $('tm').innerHTML=list.length?`<div class="more"><span class="mut sm">معروض ${sl.length} من ${list.length}</span>${list.length>sl.length?' <button class="btn line" type="button" id="mo" style="margin-inline-start:12px">عرض المزيد</button>':''}</div>`:'<div class="empty">ماكو نتائج مطابقة.</div>';
+  if($('mo'))$('mo').onclick=()=>{A.shown+=100;table()};
+}
+function detail(id){
+  const m=document.createElement('div');m.className='modal wide';m.innerHTML='<div class="card"><div class="spin"></div></div>';document.body.appendChild(m);
+  m.onclick=e=>{if(e.target===m||e.target.id==='dx')m.remove()};
+  call('adminAttempt',A.pw,id).then(r=>{
+    const s=ST[r.status];
+    m.firstChild.innerHTML=`<div style="display:flex;align-items:center;gap:10px;margin-bottom:14px"><h2 style="font-size:22px;flex:1">${esc(r.name)}</h2><button class="btn line" id="dx" type="button">إغلاق</button></div>
+    <div class="meta card" style="overflow:hidden">${[['الرقم الوظيفي',r.eid],['الهاتف',r.phone],['الشركة',r.company],['العنوان الوظيفي',r.job],['القسم',r.cat],['الحالة',s[0]],['البدء',fmt(r.start)],['الانتهاء',fmt(r.end)],['المدة',r.mins!==''?r.mins+' دقيقة':''],['الدرجة',r.status==='done'?r.score+' من 100 ('+r.ok+'/'+r.n+')':'—'],['النتيجة',r.status==='done'?(r.pass?'ناجح':'راسب'):'—'],['رقم المحاولة',r.id]].map(([a,b])=>`<div><span>${a}</span><b>${esc(b||'—')}</b></div>`).join('')}</div>
+    <h3 style="margin:18px 0 10px;font-size:17px">الأجوبة</h3>
+    ${r.items.map((x,i)=>`<div class="wq ${x.right?'good':''}"><p class="q">${i+1}. ${esc(x.q)}</p>${x.right?`<p class="ok">✓ ${esc(x.correct)}</p>`:`<p class="you">جوابه: ${x.your===null?'بدون جواب':esc(x.your)}</p><p class="ok">الصحيح: ${esc(x.correct)}</p>`}</div>`).join('')}`;
+  }).catch(e=>{m.firstChild.innerHTML=`<p>${esc(e.message)}</p><button class="btn line" id="dx" type="button">إغلاق</button>`});
+}
+function csv(){
+  const h=['رقم المحاولة','وقت البدء','وقت الانتهاء','الاسم','الرقم الوظيفي','الهاتف','الشركة','العنوان الوظيفي','القسم','الحالة','الدرجة','الإجابات الصحيحة','عدد الأسئلة','النتيجة'];
+  const c=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+  const rows=filtered().map(r=>[r.id,fmt(r.start),fmt(r.end),r.name,r.eid,r.phone,r.company,r.job,r.cat,ST[r.status][0],r.status==='done'?r.score:'',r.status==='done'?r.ok:'',r.n,r.status==='done'?(r.pass?'ناجح':'راسب'):''].map(c).join(','));
+  const blob=new Blob(['\ufeff'+[h.map(c).join(','),...rows].join('\r\n')],{type:'text/csv;charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='نتائج-اختبار-السلامة-'+dayKey(Date.now())+'.csv';document.body.appendChild(a);a.click();a.remove();
+}
+
+if(MODE==='admin')adminBoot();else quizBoot();
+}
+</script>
+</body>
+</html>
